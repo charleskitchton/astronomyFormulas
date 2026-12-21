@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomy Formulas and Variables</title>
+
+
+
+<script>
+      window.MathJax = {
+        options: {
+          enableMenu: true            // right-click context menu
+        },
+        chtml: {
+          displayOverflow: 'linebreak', // display equations wrap instead of overflowing
+          linebreaks: {
+            inline: true,             // allow breaking
+            width: '100%',            // break to fit the container width
+            lineleading: 0.2
+          }
+        }
+      };
+    </script>
+
+
+ <script>
+      // Re-typeset when the width changes (rotation, resizing the window/devtools)
+      (function () {
+        var t, lastW = window.innerWidth;
+        window.addEventListener('resize', function () {
+          clearTimeout(t);
+          t = setTimeout(function () {
+            if (window.innerWidth === lastW || !window.MathJax || !MathJax.startup) return;
+            lastW = window.innerWidth;
+            MathJax.startup.promise = MathJax.startup.promise.then(function () {
+              MathJax.startup.document.state(0);
+              return MathJax.typesetPromise();
+            });
+          }, 150);
+        });
+      })();
+    </script>
+
+    <!-- MathJax 4: automatic line breaking + context menu -->
+    <script id="MathJax-script" async
+            src="https://cdn.jsdelivr.net/npm/mathjax@4/mml-chtml.js"></script>
+
+
+
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: Arial, Helvetica, sans-serif; color: #222; background: #f5f6f7; }
+  .formula-wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 20px; text-align: center; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .formula-table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .formula-table th { background: #9bff99; color: #172317; text-align: left; padding: 14px 16px; font-size: 1rem; }
+  .formula-table td { padding: 14px 16px; border-bottom: 1px solid #ddd; vertical-align: middle; line-height: 1.6; overflow-wrap: anywhere; }
+  .formula-table tr:last-child td { border-bottom: 0; }
+  .formula-table tbody tr:nth-child(even) { background: #f8fbf8; }
+  .formula-cell { width: 50%; }
+  .formula-name { display: block; margin-bottom: 8px; font-weight: 700; }
+  .equation { font-size: 1.08rem; }
+  .values { width: 50%; }
+  .values div { margin: 3px 0; }
+  .values strong { display: inline-block; min-width: 2.2em; }
+  math { max-width: 100%; }
+  @media (max-width: 650px) {
+    body { padding: 12px; }
+    .formula-table, .formula-table tbody, .formula-table tr, .formula-table td { display: block; width: 100%; }
+    .formula-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .formula-table tbody tr { border-bottom: 5px solid #e8ece8; }
+    .formula-table td { border: 0; padding: 12px 14px; }
+    .formula-table td + td { border-top: 1px solid #e2e7e2; }
+    .formula-table td::before { display: block; margin-bottom: 7px; color: #315b31; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .formula-table td:first-child::before { content: 'Formula'; }
+    .formula-table td:last-child::before { content: 'Values'; }
+  }
+</style>
+</head>
+<body>
+<main class="formula-wrap">
+<h1>Astronomy Formulas</h1>
+<table class="formula-table">
+<thead><tr><th scope="col">Formula</th><th scope="col">Values / Variables</th></tr></thead>
+<tbody>
+<tr><td class="formula-cell"><span class="formula-name">Aphelion / Perihelion</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mi>a</mi></msub><mo>=</mo><mi>a</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>e</mi><mo>)</mo></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mi>p</mi></msub><mo>=</mo><mi>a</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo>)</mo></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mi>a</mi></msub></math></strong> Orbit aphelion</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mi>p</mi></msub></math></strong> Orbit perihelion</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math></strong> Semimajor axis</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>e</mi></math></strong> Eccentricity</div></td></tr>
+<tr><td><span class="formula-name">Circular Velocity</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi></math></strong> Circular velocity (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math></strong> Gravitational constant</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Mass (kg)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>r</mi></math></strong> Radius (m)</div></td></tr>
+<tr><td><span class="formula-name">Compare LGP</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msub><mi>LGP</mi><mi>a</mi></msub></mrow><mrow><msub><mi>LGP</mi><mi>b</mi></msub></mrow></mfrac><mo>=</mo><msup><mfenced><mfrac><msub><mi>D</mi><mi>A</mi></msub><msub><mi>D</mi><mi>B</mi></msub></mfrac></mfenced><mn>2</mn></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>LGP</mi></math></strong> Light-gathering power</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi></math></strong> Optical diameter</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></math></strong> Telescope / instrument labels</div></td></tr>
+<tr><td><span class="formula-name">Distance Modulus</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi><mo>−</mo><mi>M</mi><mo>=</mo><mo>−</mo><mn>5</mn><mo>+</mo><mn>5</mn><mi>log</mi><mo>(</mo><mi>d</mi><mo>)</mo></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><msup><mn>10</mn><mfrac><mrow><mi>m</mi><mo>−</mo><mi>M</mi><mo>+</mo><mn>5</mn></mrow><mn>5</mn></mfrac></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math></strong> Apparent magnitude</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Absolute magnitude</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Distance (pc)</div></td></tr>
+<tr><td><span class="formula-name">Doppler Formula</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi><mo>=</mo><mi>c</mi><mi>z</mi></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi></math></strong> Velocity (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Speed of light (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math></strong> Redshift</div></td></tr>
+<tr><td><span class="formula-name">F Ratio</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><msub><mi>L</mi><mi>f</mi></msub><msub><mi>D</mi><mi>o</mi></msub></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>L</mi><mi>f</mi></msub></math></strong> Focal length</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>D</mi><mi>o</mi></msub></math></strong> Objective diameter</div></td></tr>
+<tr><td><span class="formula-name">Fusion Explained</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>E</mi></math></strong> Energy (J)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math></strong> Mass (kg)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Speed of light (m/s)</div></td></tr>
+<tr><td><span class="formula-name">Hubble's Law</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><mi>d</mi></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi></math></strong> Recessional velocity (km/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>H</mi><mi>0</mi></msub></math></strong> Hubble constant</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Distance</div></td></tr>
+<tr><td><span class="formula-name">Hubble Time</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>T</mi><mi>u</mi></msub><mo>=</mo><mfrac><mrow><mn>9.778</mn><mo>×</mo><msup><mn>10</mn><mn>11</mn></msup></mrow><msub><mi>H</mi><mn>0</mn></msub></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>T</mi><mi>u</mi></msub></math></strong> Age of the universe (years)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>H</mi><mi>0</mi></msub></math></strong> Hubble constant (km/s/Mpc)</div></td></tr>
+<tr><td><span class="formula-name">Intensity Ratio</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mi>B</mi></msub><mo>−</mo><msub><mi>m</mi><mi>A</mi></msub><mo>=</mo><mn>2.5</mn><mi>log</mi><mfenced><mfrac><msub><mi>I</mi><mi>A</mi></msub><msub><mi>I</mi><mi>B</mi></msub></mfrac></mfenced></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><msub><mi>I</mi><mi>A</mi></msub><msub><mi>I</mi><mi>B</mi></msub></mfrac><mo>=</mo><msup><mn>10</mn><mrow><mn>0.4</mn><mo>(</mo><msub><mi>m</mi><mi>B</mi></msub><mo>−</mo><msub><mi>m</mi><mi>A</mi></msub><mo>)</mo></mrow></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math></strong> Magnitude</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math></strong> Intensity</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow></math></strong> Object labels</div></td></tr>
+<tr><td><span class="formula-name">Inverse Squares Law</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>=</mo><mfrac><mi>L</mi><mrow><mn>4</mn><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math></strong> Light intensity (W/m²)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math></strong> Luminosity (W)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Distance (m)</div></td></tr>
+<tr><td><span class="formula-name">Kepler's Third Law</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>A</mi></msub><mo>+</mo><msub><mi>M</mi><mi>B</mi></msub><mo>=</mo><mfrac><msup><mi>a</mi><mn>3</mn></msup><msup><mi>p</mi><mn>2</mn></msup></mfrac></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mi>a</mi><mn>3</mn></msup><mrow><msub><mi>M</mi><mi>A</mi></msub><mo>+</mo><msub><mi>M</mi><mi>B</mi></msub></mrow></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Mass (solar masses)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math></strong> Semimajor axis (AU)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math></strong> Orbital period (years)</div></td></tr>
+<tr><td><span class="formula-name">Magnification</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>o</mi></msub><msub><mi>F</mi><mi>e</mi></msub></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Magnification power</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mi>o</mi></msub></math></strong> Objective focal length</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mi>e</mi></msub></math></strong> Eyepiece focal length</div></td></tr>
+<tr><td><span class="formula-name">Mass-Luminosity Relation</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><msup><mi>M</mi><mn>3.5</mn></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Mass (solar masses)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math></strong> Luminosity (solar luminosities)</div></td></tr>
+<tr><td><span class="formula-name">Orbit Eccentricity</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>e</mi><mo>=</mo><mfrac><mi>c</mi><mi>a</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>e</mi></math></strong> Orbital eccentricity</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Distance from ellipse center to focus</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math></strong> Semimajor axis</div></td></tr>
+<tr><td><span class="formula-name">Parallax</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Distance (pc)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math></strong> Parallax angle (arcseconds)</div></td></tr>
+<tr><td><span class="formula-name">Redshift</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi><mo>+</mo><mn>1</mn><mo>=</mo><mfrac><msub><mi>λ</mi><mi>O</mi></msub><msub><mi>λ</mi><mi>E</mi></msub></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math></strong> Redshift</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>λ</mi><mi>O</mi></msub></math></strong> Observed wavelength</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>λ</mi><mi>E</mi></msub></math></strong> Emitted wavelength</div></td></tr>
+<tr><td><span class="formula-name">Relativistic Doppler Shift</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi><mo>+</mo><mn>1</mn><mo>=</mo><msqrt><mfrac><mrow><mn>1</mn><mo>+</mo><mi>v</mi><mo>/</mo><mi>c</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>v</mi><mo>/</mo><mi>c</mi></mrow></mfrac></msqrt></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi></math></strong> Velocity (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Speed of light (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math></strong> Redshift</div></td></tr>
+<tr><td><span class="formula-name">Resolving Power</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Δ</mi><mi>θ</mi><mo>=</mo><mn>251643</mn><mfrac><mi>λ</mi><mi>d</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Δ</mi><mi>θ</mi></math></strong> Angular separation (arcseconds)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>λ</mi></math></strong> Wavelength</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Optical diameter</div></td></tr>
+<tr><td><span class="formula-name">Schwarzschild Radius</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>G</mi><mi>m</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>r</mi><mi>s</mi></msub></math></strong> Schwarzschild radius (m)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math></strong> Gravitational constant</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math></strong> Mass (kg)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Speed of light</div></td></tr>
+<tr><td><span class="formula-name">Small Angle Formula</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>θ</mi><mo>=</mo><mn>206265</mn><mfrac><mi>D</mi><mi>d</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>θ</mi></math></strong> Angular size / separation (arcseconds)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi></math></strong> Diameter or physical size</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></strong> Distance</div></td></tr>
+<tr><td><span class="formula-name">Stefan-Boltzmann Law</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>4</mn><mi>π</mi><mi>σ</mi><msup><mi>R</mi><mn>2</mn></msup><msup><mi>T</mi><mn>4</mn></msup></math><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mi>L</mi><msub><mi>L</mi><mo>⊙</mo></msub></mfrac><mo>=</mo><msup><mfenced><mfrac><mi>R</mi><msub><mi>R</mi><mo>⊙</mo></msub></mfrac></mfenced><mn>2</mn></msup><msup><mfenced><mfrac><mi>T</mi><msub><mi>T</mi><mo>⊙</mo></msub></mfrac></mfenced><mn>4</mn></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math></strong> Flux (W/m²)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>\sigma</mi></math></strong> Stefan-Boltzmann constant</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math></strong> Temperature (K)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math></strong> Luminosity (W)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math></strong> Radius (m)</div></td></tr>
+<tr><td><span class="formula-name">Stellar Lifetime</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>τ</mi><mo>=</mo><msup><mn>10</mn><mn>10</mn></msup><msup><mi>M</mi><mo>−2.5</mo></msup></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math></strong> Mass (solar masses)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>τ</mi></math></strong> Stellar lifetime (years)</div></td></tr>
+<tr><td><span class="formula-name">Universal Gravitation</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mi>G</mi><mfrac><mrow><msub><mi>m</mi><mi>A</mi></msub><msub><mi>m</mi><mi>B</mi></msub></mrow><msup><mi>r</mi><mn>2</mn></msup></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math></strong> Gravitational force (N)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math></strong> Gravitational constant</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mi>A</mi></msub><mo>,</mo><msub><mi>m</mi><mi>B</mi></msub></math></strong> Masses (kg)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>r</mi></math></strong> Separation / radius (m)</div></td></tr>
+<tr><td><span class="formula-name">Vacuum Frequency</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>=</mo><mfrac><mi>c</mi><mi>λ</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi></math></strong> Wave frequency (Hz)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math></strong> Speed of light (m/s)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>λ</mi></math></strong> Wavelength (m)</div></td></tr>
+<tr><td><span class="formula-name">Wien's Law</span><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>λ</mi><mtext>peak</mtext></msub><mo>=</mo><mfrac><mn>2900000</mn><mi>T</mi></mfrac></math></div></td><td class="values"><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>λ</mi><mtext>peak</mtext></msub></math></strong> Peak wavelength (nm)</div><div><strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math></strong> Temperature (K)</div></td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
